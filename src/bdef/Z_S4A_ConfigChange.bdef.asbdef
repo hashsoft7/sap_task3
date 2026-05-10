@@ -1,0 +1,31 @@
+managed implementation in class zbp_s4a_configchange unique;
+strict ( 2 );
+with additional save implementation in class zcl_s4a_configchange_save unique;
+
+define behavior for Z_S4A_ConfigChange alias ConfigChange
+persistent table z_s4a_config_root
+lock master
+etag master local_last_changed_at
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) transport_no;
+
+  validation ValidateFourEyes on action requestTransport;
+
+  action requestTransport result [ self ];
+
+  mapping for z_s4a_config_root
+  {
+    change_id = change_id;
+    short_description = short_description;
+    requesting_user = requesting_user;
+    approver_user = approver_user;
+    payload_hash = payload_hash;
+    transport_no = transport_no;
+    last_changed_at = last_changed_at;
+    local_last_changed_at = local_last_changed_at;
+  }
+}
